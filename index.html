@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>몽구몰 오늘의 쿠팡 특가</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@500;700;900&display=swap">
+<style>
+/* VOICE: 동네 마트 전단지처럼 시끌벅적하지만 깔끔하게
+   IDEA: 노란 특가 전단지 한 장, 코너별 진열대
+   PICTURE: 상품 사진 카드 자체가 그림 (사진 없을 땐 코너 색 타일)
+   COLOUR and TYPE: 노랑 바탕, 빨강 가격, 검정 띠 / Black Han Sans + Noto Sans KR
+   LAYOUT: 휴대폰 한 손 스크롤, 코너마다 3개씩 */
+:root{color-scheme:light dark;--bg:light-dark(#ffde3b,#1d1a0c);--card:light-dark(#fff,#2a2614);--ink:light-dark(#151515,#f6f1dc);--sub:light-dark(#6b6b6b,#b9b196);--red:#e8261c;--band:light-dark(#151515,#000)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Noto Sans KR',system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style><style>
+.now{margin:8px 12px 4px;background:#e8261c;color:#fff;text-align:center;font:400 24px/1.3 'Black Han Sans',sans-serif;padding:14px 10px;border-radius:12px}
+.more{margin:22px 12px 4px;background:var(--band);color:#fff;text-align:center;font-weight:700;padding:10px;border-radius:10px}
+</style>
+<style>
+.rvh{max-width:1040px;margin:10px auto 0;padding:0 12px}
+.rvh .t{background:#151515;color:#ffde3b;text-align:center;font:400 clamp(30px,10vw,46px)/1.15 'Black Han Sans',sans-serif;padding:16px 10px 10px;border-radius:16px 16px 0 0}
+.rvh .s{background:#151515;color:#fff;text-align:center;font-weight:700;font-size:15px;padding:0 10px 14px;border-radius:0 0 16px 16px}
+.rv .pr b{font-size:24px;background:#fff3a0;padding:0 6px;border-radius:6px;animation:pop .6s ease-out both}
+.rv .ph::after{content:"🔓 가격 공개";position:absolute;left:6px;bottom:6px;background:#151515;color:#ffde3b;font-weight:900;font-size:13px;padding:2px 8px;border-radius:8px}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+</style>
+<style>
+.hd{padding:14px 12px 6px!important}
+.hd h1{font-size:clamp(30px,9vw,44px)!important}
+.hd .pill,.hd .howto{display:none!important}
+.hd .when{margin-top:6px!important}
+.ad{font-size:12px!important;margin-bottom:0!important}
+.rvh{margin-top:6px!important}
+</style>
+</head><body>
+<style>
+.hd{text-align:center;padding:28px 16px 18px}
+.hd h1{font:400 clamp(40px,12vw,64px)/1 'Black Han Sans',sans-serif;color:var(--red);margin:0;text-shadow:3px 3px 0 light-dark(#fff,#000)}
+.hd .pill{display:inline-block;margin-top:12px;background:var(--band);color:#fff;font-weight:900;font-size:clamp(18px,5vw,24px);padding:8px 18px;border-radius:40px;transform:rotate(-2deg)}
+.hd .when{margin-top:12px;font-weight:700;font-size:14px;color:var(--ink)}
+.ad{max-width:1040px;margin:0 auto 4px;padding:0 14px;font-size:13px;color:var(--ink);opacity:.85;text-align:center}
+</style>
+<header class="hd">
+  <h1>오늘의 쿠팡 특가</h1>
+  <div class="pill">와 대박 오늘 이거 꼭 사야돼!</div>
+  <div class="when" id="when"></div>
+  <div class="howto">틱톡·인스타 전단지에서 본 번호를 찾아 누르세요 👇</div>
+</header>
+<p class="ad">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+<style>
+.sec{max-width:1040px;margin:0 auto;padding:14px 12px 6px}
+.sec h2{display:inline-block;margin:0 0 10px;background:var(--band);color:#fff;font:400 22px/1 'Black Han Sans',sans-serif;padding:8px 16px;border-radius:10px}
+.g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:640px){.g{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.c{background:var(--card);border-radius:16px;padding:10px;display:flex;flex-direction:column;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.ph{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:1;border-radius:10px;overflow:hidden;background:#fff;text-decoration:none}
+.ph img{width:100%;height:100%;object-fit:contain;display:block}
+.tile{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font:400 clamp(26px,8vw,40px)/1 'Black Han Sans',sans-serif;color:#fff}
+.off{position:absolute;left:6px;top:6px;background:var(--red);color:#fff;font-weight:900;font-size:15px;padding:2px 8px;border-radius:8px}
+a.nm{color:inherit;text-decoration:none}
+.nm{font-weight:700;font-size:14px;line-height:1.35;margin:8px 0 4px;min-height:2.7em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pr{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;margin-bottom:10px}
+.pr s{font-size:13px;color:var(--sub);white-space:nowrap}
+.pr b{font-size:20px;color:var(--red);font-weight:900;white-space:nowrap}
+.buy{margin-top:auto;display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:12px;background:var(--red);color:#fff;font-weight:900;font-size:16px;text-decoration:none}
+.buy:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.buy:active{transform:translateY(1px)}
+.no{position:absolute;right:6px;top:6px;width:44px;height:44px;border-radius:50%;background:var(--band);color:#ffde3b;font-weight:900;font-size:24px;display:flex;align-items:center;justify-content:center}
+.c{scroll-margin-top:12px}.c:target{outline:4px solid var(--red);outline-offset:2px}
+.tg{font-size:13px;font-weight:900;color:#3182f6;margin-bottom:2px}.rt{font-size:15px;font-weight:900;margin-bottom:2px}.tp{font-size:13px;color:var(--sub);margin-bottom:10px}.buy.toss{background:#3182f6}
+.howto{margin-top:10px;font-weight:900;font-size:16px}
+.bd{max-width:1040px;margin:26px auto 0;padding:0 12px}
+.bd .bn{margin:8px 4px 0;font-weight:700;font-size:15px;text-align:center}
+.bd h2.bt{margin:0;background:var(--red);color:#fff;font:400 clamp(24px,7vw,32px)/1.15 'Black Han Sans',sans-serif;padding:12px 16px;border-radius:14px;text-align:center}
+</style>
+<main id="g"></main>
+<style>
+.ft{margin-top:22px;background:var(--band);color:#eee;text-align:center;padding:22px 16px 30px;font-size:13px;line-height:1.7}
+.ft b{color:#ffde3b;font-size:15px}
+</style>
+<footer class="ft">
+  <b>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</b><br>
+  가격은 쿠팡에서 언제든 바뀔 수 있어요. 구매 전 쿠팡 화면의 가격을 꼭 확인하세요.
+</footer>
+<script>
+{
+const DAY="12월 18일 특가 (가격은 쇼핑몰에서 바뀔 수 있어요)";
+const COLOR={"과일":"#e8261c","신선":"#c81e5a","식품":"#f08a00","생활":"#1f8a5b","가전":"#2563eb","선물":"#d62828","토스":"#3182f6","뷰티":"#c2185b","가구":"#8d5a2b","디지털":"#374151","레저":"#0f766e"};
+/* [코너, 이름, 할인율, 판매가, 원래 가격, 링크, 사진 주소(없으면 "")] */
+const P=[
+["생활",  "깨끗한나라 3겹 화장지 30롤",  "43%",  "16,800원",  "29,900원",  "https://link.coupang.com/a/jzge421Ilw",  "",  1],
+["가전",  "한일 탄소열선 전기요",  "66%",  "24,900원",  "74,500원",  "https://link.coupang.com/a/jzgfhh96Um",  "",  2],
+["식품",  "오뚜기 짜슐랭 40개",  "38%",  "24,500원",  "39,840원",  "https://link.coupang.com/a/jzgft6yleC",  "",  3],
+["과일",  "햇 나주배 5kg",  "66%",  "14,880원",  "45,000원",  "https://link.coupang.com/a/jzgfGd1zhI",  "",  4],
+["생활",  "아이리스 리빙박스 66L",  "58%",  "19,900원",  "48,000원",  "https://link.coupang.com/a/jzgfSjXMWa",  "",  5],
+["생활",  "케라시스 헤어 클리닉 세럼",  "75%",  "18,390원",  "74,200원",  "https://link.coupang.com/a/jzgf4saNC8",  "",  6],
+["생활",  "템테이션 고양이 간식 메가팩",  "77%",  "12,160원",  "53,700원",  "https://link.coupang.com/a/jzgggo1Q7w",  "",  7],
+["생활",  "다브 제습제 24개",  "61%",  "18,520원",  "48,000원",  "https://link.coupang.com/a/jzggss9tfg",  "",  8],
+["식품",  "롯데햄 비엔나 2개",  "47%",  "5,180원",  "9,960원",  "https://link.coupang.com/a/jzggFbKV4K",  "",  9],
+["생활",  "끌리온 문풍지 20m",  "60%",  "8,630원",  "21,800원",  "https://link.coupang.com/a/jzggSjMHDw",  "",  10],
+["생활",  "더좋은컵 종이컵 300개",  "46%",  "5,320원",  "9,900원",  "https://link.coupang.com/a/jzgg4p4jUi",  "",  11],
+["생활",  "체크트리 여성 발열내의 세트",  "76%",  "13,890원",  "59,000원",  "https://link.coupang.com/a/jzghgXtPGK",  "",  12],
+["생활",  "프로쉬 식기세척기 세제 90개",  "62%",  "26,000원",  "68,700원",  "https://link.coupang.com/a/jzghs0ptEO",  "",  13],
+["생활",  "코멧 아령 5kg 2개",  "77%",  "25,390원",  "114,600원",  "https://link.coupang.com/a/jzghE9HFBY",  "",  14],
+["생활",  "퓨어썬데이 빨아쓰는 행주",  "62%",  "13,410원",  "36,020원",  "https://link.coupang.com/a/jzghRh0etM",  "",  15],
+["생활",  "르포스 남자 발열내의 세트",  "66%",  "15,900원",  "48,000원",  "https://link.coupang.com/a/jzgh3iJ7Ce",  "",  16],
+["생활",  "삭피엔스 발목양말 10켤레",  "65%",  "12,900원",  "37,900원",  "https://link.coupang.com/a/jzgifwq3Xg",  "",  17],
+["생활",  "코멧 테이프클리너 리필",  "67%",  "5,920원",  "18,390원",  "https://link.coupang.com/a/jzgirPhtVA",  "",  18],
+["식품",  "쟌슨빌 햄통조림 9개",  "60%",  "19,480원",  "49,440원",  "https://link.coupang.com/a/jzgiDLC8D6",  "",  19],
+["식품",  "차오차이 직화 짜장 4개",  "52%",  "7,620원",  "15,920원",  "https://link.coupang.com/a/jzgiQVvQEm",  "",  20],
+["생활",  "뉴트리플랜 고양이 습식캔",  "52%",  "20,400원",  "43,200원",  "https://link.coupang.com/a/jzgi25g6sC",  "",  21],
+["생활",  "피죤 습기제로 3개",  "55%",  "3,900원",  "8,700원",  "https://link.coupang.com/a/jzgjfmUFVY",  "",  22],
+["생활",  "라이피스트 침대밑 리빙박스",  "60%",  "22,960원",  "57,800원",  "https://link.coupang.com/a/jzgjrxJh3A",  "",  23],
+["가전",  "스톰차지 차량용 고속충전기",  "70%",  "11,620원",  "39,980원",  "https://link.coupang.com/a/jzgjDZHc6K",  "",  24],
+["선물",  "할리갈리 보드게임",  "30%",  "15,200원",  "22,000원",  "https://link.coupang.com/a/jzgjP7JDpY",  "",  37],
+["선물",  "아이클레이 15색 세트",  "45%",  "24,500원",  "45,000원",  "https://link.coupang.com/a/jzgj2uHMSi",  "",  38],
+["선물",  "뽀로로 자동차 5종 세트",  "37%",  "18,730원",  "30,000원",  "https://link.coupang.com/a/jzgke1EeNE",  "",  39],
+["선물",  "카시오 여아 키즈시계",  "27%",  "29,900원",  "41,000원",  "https://link.coupang.com/a/jzgkq1fJpQ",  "",  40],
+["선물",  "과일 자르기 소꿉놀이",  "47%",  "15,900원",  "30,000원",  "https://link.coupang.com/a/jzgkC5xzxY",  "",  41],
+["선물",  "티라노사우루스 RC",  "35%",  "28,900원",  "45,000원",  "https://link.coupang.com/a/jzgkP2rLMa",  "",  42],
+["선물",  "뽀로로 노래하는 줄줄이 티슈",  "44%",  "13,940원",  "25,000원",  "https://link.coupang.com/a/jzgk2cqaJM",  "",  43],
+["선물",  "루미큐브 클래식",  "29%",  "30,980원",  "44,000원",  "https://link.coupang.com/a/jzgleC46SW",  "",  44],
+["선물",  "쥬라기월드 공룡 블럭 16종",  "42%",  "14,300원",  "25,000원",  "https://link.coupang.com/a/jzglqGNKKW",  "",  45],
+["선물",  "스팀 밥솥 주방놀이",  "43%",  "26,900원",  "48,000원",  "https://link.coupang.com/a/jzglC5VGvs",  "",  46],
+["선물",  "타이거 도우 50종 세트",  "42%",  "22,900원",  "40,000원",  "https://link.coupang.com/a/jzglPgYGu4",  "",  47],
+["선물",  "탁구공 빙고 게임",  "31%",  "11,350원",  "16,500원",  "https://link.coupang.com/a/jzgl1R8MsC",  "",  48],
+["가전",  "위닉스 타워 엣지 공기청정기",  "50%",  "168,500원",  "339,000원",  "https://link.coupang.com/a/jzgmdM4rwO",  "",  61],
+["가전",  "틴도우 물걸레 로봇청소기",  "55%",  "119,900원",  "269,900원",  "https://link.coupang.com/a/jzgmpOyDg5",  "",  62],
+["가전",  "스파알 목어깨 마사지기 PRO",  "63%",  "109,000원",  "299,000원",  "https://link.coupang.com/a/jzgmBOdk9k",  "",  63],
+["뷰티",  "달바 화이트 트러플 세럼",  "74%",  "16,330원",  "65,000원",  "https://link.coupang.com/a/jzgmNOqmWq",  "",  64],
+["뷰티",  "미샤 나이트리페어 앰플",  "62%",  "16,300원",  "44,000원",  "https://link.coupang.com/a/jzgmZV0nS0",  "",  65]
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const card=([k,n,d,p,o,u,img,no])=>{const T=k==="토스";return `<article class="c" id="p${no}"><a class="ph" href="${esc(u)}" target="_blank" rel="nofollow sponsored noopener" aria-label="${esc(n)}"><img src="img/p${String(no).padStart(2,'0')}.jpg" alt="${esc(n)}" loading="lazy">${d?`<span class="off">${esc(d)}</span>`:''}<span class="no">${no}</span></a><a class="nm" href="${esc(u)}" target="_blank" rel="nofollow sponsored noopener">${esc(n)}</a>${T?`<div class="tg">${esc(o)}</div><div class="rt">${esc(p)}</div><div class="tp">가격은 토스 앱에서 확인</div>`:`<div class="pr">${o?`<s>${esc(o)}</s>`:''}<b>${esc(p)}</b></div>`}<a class="buy${T?' toss':''}" href="${esc(u)}" target="_blank" rel="nofollow sponsored noopener">${T?`${no}번 토스에서 보기`:`${no}번 구매하기`}</a></article>`};
+P.forEach((x,i)=>{if(x.length<8)x.push(i+1)});
+document.getElementById('when').textContent=DAY;
+const BUNDLES=[["아침 8시 쿠팡 특가 1~12번", 1, 12, "✅ 쿠폰 없이 누구나 받는 가격이에요."], ["🎄 아침 8시 30분 크리스마스 아이 선물 37~48번", 37, 48, "✅ 쿠폰 없이 누구나 받는 가격이에요."], ["오전 10시 쿠팡 특가 13~24번", 13, 24, "✅ 쿠폰 없이 누구나 받는 가격이에요."], ["오전 10시 30분 가전·뷰티 특가 61~65번", 61, 65, "✅ 쿠폰 없이 누구나 받는 가격이에요."]];
+const CORNERS=[["과일·신선",["과일","신선"]],["식품",["식품"]],["생활",["생활"]],["가전",["가전"]],["뷰티",["뷰티"]],["가구",["가구"]],["디지털",["디지털"]],["레저·운동",["레저"]],["🎄 선물",["선물"]]];
+const HR=BUNDLES.map(b=>{const m=String(b[0]).match(/(아침|오전|오후|저녁|밤)\s*(\d+)시/);if(!m)return 0;let h=+m[2];if(/오후|저녁|밤/.test(m[1])&&h<12)h+=12;return h});const kh=new Date(Date.now()+9*3600e3).getUTCHours();let cur=Math.max(...HR.filter(h=>h<=kh));if(!isFinite(cur))cur=Math.max(...HR);const LB={};BUNDLES.forEach((b,i)=>{const m=String(b[0]).match(/(아침|오전|오후|저녁|밤)\s*\d+시/);if(m)LB[HR[i]]=m[0]});const ORD=BUNDLES.map((b,i)=>[b,HR[i]]).sort((a,b)=>(b[1]===cur)-(a[1]===cur));
+const HIDE=[3,5,7,8,9,10,11,12];/* 8시 영상에서 ???원으로 가린 번호 */
+const RV=HIDE.map(n=>P.find(x=>x[7]===n)).filter(Boolean);
+const rvHTML=RV.length?`<div class="rvh"><div class="t">🔓 숨은 가격 공개!</div><div class="s">영상 속 ???원 ${RV.length}개, 가격 여기 있어요!</div></div><section class="sec"><div class="g">${RV.map(x=>card(x).replace('class="c"','class="c rv"')).join('')}</div></section>`:'';
+document.getElementById('g').innerHTML=rvHTML+BUNDLES.map(([t,f,e,note],j)=>{const B=P.filter(x=>x[7]>=f&&x[7]<=e&&!HIDE.includes(x[7]));if(!B.length)return '';return (j===1?`<div class="more">▼ 오늘의 다른 특가도 구경하세요</div>`:'')+`<div class="bd"><h2 class="bt">${t}</h2><p class="bn">${note}</p></div>`+CORNERS.map(([lab,ks])=>{const L=B.filter(x=>ks.includes(x[0]));return L.length?`<section class="sec"><h2>${lab} 코너</h2><div class="g">${L.map(card).join('')}</div></section>`:''}).join('')}).join('');
+}
+</script>
+</body></html>
