@@ -74,6 +74,13 @@ a.nm{color:inherit;text-decoration:none}
 .bd .bn{margin:8px 4px 0;font-weight:700;font-size:15px;text-align:center}
 .bd h2.bt{margin:0;background:var(--red);color:#fff;font:400 clamp(24px,7vw,32px)/1.15 'Black Han Sans',sans-serif;padding:12px 16px;border-radius:14px;text-align:center}
 </style>
+<style>
+.past{max-width:1040px;margin:26px auto 0;padding:0 12px}
+.past>summary{list-style:none;cursor:pointer;background:var(--band);color:#fff;font:400 clamp(20px,6vw,26px)/1.2 'Black Han Sans',sans-serif;padding:14px 16px;border-radius:14px;text-align:center}
+.past>summary::-webkit-details-marker{display:none}
+.past[open]>summary{margin-bottom:6px}
+.past .bn{margin:8px 4px 10px;font-weight:700;font-size:14px;text-align:center}
+</style>
 <main id="g"></main>
 <style>
 .ft{margin-top:22px;background:var(--band);color:#eee;text-align:center;padding:22px 16px 30px;font-size:13px;line-height:1.7}
@@ -142,6 +149,9 @@ const HIDE=[3,5,7,8,9,10,11,12];/* 8시 영상에서 ???원으로 가린 번호 
 const RV=HIDE.map(n=>P.find(x=>x[7]===n)).filter(Boolean);
 const rvHTML=RV.length?`<div class="rvh"><div class="t">🔓 숨은 가격 공개!</div><div class="s">영상 속 ???원 ${RV.length}개, 가격 여기 있어요!</div></div><section class="sec"><div class="g">${RV.map(x=>card(x).replace('class="c"','class="c rv"')).join('')}</div></section>`:'';
 document.getElementById('g').innerHTML=rvHTML+BUNDLES.map(([t,f,e,note],j)=>{const B=P.filter(x=>x[7]>=f&&x[7]<=e&&!HIDE.includes(x[7]));if(!B.length)return '';return (j===1?`<div class="more">▼ 오늘의 다른 특가도 구경하세요</div>`:'')+`<div class="bd"><h2 class="bt">${t}</h2><p class="bn">${note}</p></div>`+CORNERS.map(([lab,ks])=>{const L=B.filter(x=>ks.includes(x[0]));return L.length?`<section class="sec"><h2>${lab} 코너</h2><div class="g">${L.map(card).join('')}</div></section>`:''}).join('')}).join('');
+/* 지난 영상 상품: [날짜, 사진폴더, [P와 같은 줄 12개]] — 최근 2일, 접어 둠 */
+const PAST=[];
+document.getElementById('g').insertAdjacentHTML('beforeend',PAST.map(([d,dir,L])=>`<details class="past"><summary>📅 ${esc(d)} 영상 상품 보기 ▼</summary><p class="bn">지난 영상에서 본 상품이에요. 가격은 쿠팡에서 바뀌었을 수 있어요.</p><div class="g">${L.map(x=>card(x).replace('src="img/p','src="'+dir+'p').replace('id="p','id="d'+String(d).replace(/\D/g,'')+'p')).join('')}</div></details>`).join(''));
 }
 </script>
 </body></html>
