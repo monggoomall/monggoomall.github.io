@@ -99,6 +99,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Noto Sans KR'
 .ph img{width:100%;height:100%;object-fit:contain;display:block}
 .tile{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font:400 clamp(26px,8vw,40px)/1 'Black Han Sans',sans-serif;color:#fff}
 .off{position:absolute;left:6px;top:6px;background:var(--red);color:#fff;font-weight:900;font-size:15px;padding:2px 8px;border-radius:8px}
+.tr{display:flex;flex-wrap:wrap;gap:4px 8px;font-size:12.5px;font-weight:700;margin:-2px 0 6px}.tr .rs{color:#f08a00}.tr .rk{color:#2563eb}
+.shop{display:block;margin:18px 12px 6px;padding:16px 12px;border-radius:14px;background:#2563eb;color:#fff;text-align:center;text-decoration:none;font:400 22px/1.3 'Black Han Sans',sans-serif;box-shadow:0 4px 0 #1741a6}.shop small{display:block;font:700 13px/1.5 'Noto Sans KR',sans-serif;opacity:.9;margin-top:4px}.shop.gb{background:#151515;box-shadow:0 4px 0 #000;color:#ffde3b}
 a.nm{color:inherit;text-decoration:none}
 .nm{font-weight:700;font-size:14px;line-height:1.35;margin:8px 0 4px;min-height:2.7em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .pr{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;margin-bottom:10px}
@@ -180,7 +182,8 @@ const P=[
 ["뷰티", "미샤 톤업 선쿠션 SPF50+", "54%", "11,030원", "24,000원", "https://link.coupang.com/a/jAVjDZUSsu", "", 65]
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const card=([k,n,d,p,o,u,img,no])=>{const T=k==="토스";return `<article class="c" id="p${no}"><a class="ph" href="${esc(u)}" target="_blank" rel="nofollow sponsored noopener" aria-label="${esc(n)}"><img src="img/p${String(no).padStart(2,'0')}.jpg" alt="${esc(n)}" loading="lazy">${d?`<span class="off">${esc(d)}</span>`:''}<span class="no">${no}</span></a><a class="nm" href="${esc(u)}" target="_blank" rel="nofollow sponsored noopener">${esc(n)}</a>${T?`<div class="tg">${esc(o)}</div><div class="rt">${esc(p)}</div><div class="tp">가격은 토스 앱에서 확인</div>`:`<div class="pr">${o?`<s>${esc(o)}</s>`:''}<b>${esc(p)}</b></div>`}<a class="buy${T?' toss':''}" href="${esc(u)}" target="_blank" rel="nofollow sponsored noopener">${T?`${no}번 토스에서 보기`:`${no}번 구매하기`}</a></article>`};
+const fmtR=r=>r>=10000?(Math.round(r/1000)/10)+'만':Number(r).toLocaleString();
+const card=([k,n,d,p,o,u,img,no,r,rk])=>{const T=k==="토스";return `<article class="c" id="p${no}"><a class="ph" href="${esc(u)}" target="_blank" rel="nofollow sponsored noopener" aria-label="${esc(n)}"><img src="img/p${String(no).padStart(2,'0')}.jpg" alt="${esc(n)}" loading="lazy">${d?`<span class="off">${esc(d)}</span>`:''}<span class="no">${no}</span></a><a class="nm" href="${esc(u)}" target="_blank" rel="nofollow sponsored noopener">${esc(n)}</a>${(r||rk)?`<div class="tr">${r?`<span class="rs">★ 리뷰 ${fmtR(r)}</span>`:''}${rk?`<span class="rk">🚀 로켓배송</span>`:''}</div>`:''}${T?`<div class="tg">${esc(o)}</div><div class="rt">${esc(p)}</div><div class="tp">가격은 토스 앱에서 확인</div>`:`<div class="pr">${o?`<s>${esc(o)}</s>`:''}<b>${esc(p)}</b></div>`}<a class="buy${T?' toss':''}" href="${esc(u)}" target="_blank" rel="nofollow sponsored noopener">${T?`${no}번 토스에서 보기`:`${no}번 구매하기`}</a></article>`};
 P.forEach((x,i)=>{if(x.length<8)x.push(i+1)});
 document.getElementById('when').textContent=DAY;
 const BUNDLES=[["아침 8시 영상 속 쿠팡 특가 1~12번", 1, 12, "✅ 쿠폰 없이 누구나 받는 가격이에요."], ["쿠팡 특가 더보기 13~24번", 13, 24, "✅ 쿠폰 없이 누구나 받는 가격이에요."], ["🎄 크리스마스 아이 선물 37~48번", 37, 48, "✅ 쿠폰 없이 누구나 받는 가격이에요."], ["가전·뷰티 특가 61~65번", 61, 65, "✅ 쿠폰 없이 누구나 받는 가격이에요."]];
@@ -207,5 +210,19 @@ const PAST=[["12/18","img/d1218_",[
 ]]];
 document.getElementById('g').insertAdjacentHTML('beforeend',PAST.map(([d,dir,L])=>`<details class="past"><summary>📅 ${esc(d)} 영상 상품 보기 ▼</summary><p class="bn">지난 영상에서 본 상품이에요. 가격은 쿠팡에서 바뀌었을 수 있어요.</p><div class="g">${L.map(x=>card(x).replace('src="img/p','src="'+dir+'p').replace('id="p','id="d'+String(d).replace(/\D/g,'')+'p')).join('')}</div></details>`).join(''));
 }
+</script>
+<!-- SHOP: 쿠팡 둘러보기 버튼 (24시간 안 아무 구매나 수수료) (지우지 마세요) -->
+<script>
+(function(){
+var HOME="https://link.coupang.com/a/jBOefdp3Ho", GB="https://link.coupang.com/a/jBOerkP4uq";
+function b(cls,url,t,sm){return '<a class="shop '+cls+'" href="'+url+'" target="_blank" rel="nofollow sponsored noopener">'+t+'<small>'+sm+'</small></a>';}
+var g=document.getElementById('g'); if(!g) return;
+var first=g.querySelector('.rvh+.sec');
+var A=b('',HOME,'🛒 쿠팡에서 다른 상품 찾아보기','장 볼 거 있으면 여기로 들어가서 사세요!');
+if(first) first.insertAdjacentHTML('afterend',A); else g.insertAdjacentHTML('afterbegin',A);
+var ft=document.querySelector('footer.ft');
+var Z=b('gb',GB,'⚡ 쿠팡 오늘의 골드박스 전체 보기','오늘 하루만 하는 특가 상품 더 보기')+b('',HOME,'🛒 쿠팡 홈으로 가기','찾는 물건 검색해서 사세요');
+if(ft) ft.insertAdjacentHTML('beforebegin',Z); else g.insertAdjacentHTML('beforeend',Z);
+})();
 </script>
 </body></html>
