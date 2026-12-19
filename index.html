@@ -1,5 +1,46 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- ESCAPE: 틱톡·인스타 등 앱 안 브라우저에서 쿠팡이 막히는 문제 해결 (지우지 마세요) -->
+<script>
+(function(){
+var ua=navigator.userAgent||"";
+var inApp=/musical_ly|BytedanceWebview|TikTok|trill|Instagram|FBAN|FBAV|Barcelona|KAKAOTALK|NAVER\(|everytimeApp|Line\//i.test(ua);
+var android=/Android/i.test(ua), ios=/iPhone|iPad|iPod/i.test(ua);
+window.__INAPP=inApp;
+if(!inApp) return;
+function chromeIntent(url){var u=url.replace(/^https?:\/\//,'');return 'intent://'+u+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(url)+';end';}
+var stay=/[?&]stay=1/.test(location.search);
+/* 안드로이드: 페이지가 열리자마자 크롬으로 옮김 */
+if(android && !stay){
+  var back=location.origin+location.pathname+(location.search?location.search+'&':'?')+'stay=1'+location.hash;
+  var here=location.href;
+  location.href='intent://'+here.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(back)+';end';
+}
+/* 구매 버튼: 앱 안이면 밖으로 열기 */
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href*="coupang.com"],a[href*="toss.shopping"]');
+  if(!a) return;
+  var url=a.href;
+  if(android){e.preventDefault();location.href=chromeIntent(url);}
+  else if(ios){e.preventDefault();var t=Date.now();location.href='x-safari-'+url;
+    setTimeout(function(){if(!document.hidden&&Date.now()-t<2500)location.href=url;},900);}
+},true);
+/* 안내 띠 (아이폰, 또는 안드로이드에서 자동 이동이 막힌 경우) */
+function banner(){
+  if(document.querySelector('.esc')) return;
+  var s=document.createElement('style');
+  s.textContent='.esc{position:sticky;top:0;z-index:99;background:#151515;color:#fff;padding:12px 64px 12px 14px;font:700 17px/1.45 "Noto Sans KR",sans-serif;box-shadow:0 3px 10px #0006}.esc b{color:#ffde3b}.esc i{position:absolute;right:14px;top:4px;font-style:normal;font-size:38px;animation:escb 1s infinite}@keyframes escb{50%{transform:translate(4px,-6px)}}';
+  document.head.appendChild(s);
+  var d=document.createElement('div');d.className='esc';
+  d.innerHTML='구매 버튼이 안 열리면<br>오른쪽 위 <b>⋯</b> 누르고 → <b>브라우저에서 열기</b><i>👆</i>';
+  document.body.insertBefore(d,document.body.firstChild);
+}
+document.addEventListener('DOMContentLoaded',function(){
+  if(android && !stay) setTimeout(function(){if(!document.hidden)banner();},1500); else banner();
+});
+})();
+</script>
+
 <title>몽구몰 오늘의 쿠팡 특가</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@500;700;900&display=swap">
 <style>
