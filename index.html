@@ -41,7 +41,7 @@ document.addEventListener('DOMContentLoaded',function(){
 })();
 </script>
 
-<title>몽구몰 오늘의 쿠팡 특가</title>
+<title>[광고] 몽구몰 쿠팡 추천 상품</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@500;700;900&display=swap">
 <style>
 /* VOICE: 동네 마트 전단지처럼 시끌벅적하지만 깔끔하게
@@ -75,6 +75,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Noto Sans KR'
 .rvh{margin-top:6px!important}
 </style>
 </head><body>
+<!-- AD NOTICE: 쿠팡 파트너스 대가성 문구, 맨 위에 크게 (지우지 마세요) -->
+<div id="adtop" style="background:#fff;color:#c40d12;text-align:center;padding:14px 16px 16px;border-bottom:4px solid #c40d12;font-family:'Noto Sans KR',sans-serif;word-break:keep-all"><b style="display:inline-block;background:#c40d12;color:#fff;font-size:22px;font-weight:900;line-height:1.3;padding:2px 16px;border-radius:8px;margin-bottom:8px">광고</b><p style="margin:0 auto;max-width:640px;font-size:20px;font-weight:900;line-height:1.45">이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></div>
 <!-- HERO: 영상 상품 크게 (주말 삼겹살 먼저, 12/28부터 매트 먼저) -->
 <style>#hero{background:#de1c22;color:#fff;text-align:center;padding:14px 16px 20px;font-family:"Noto Sans KR",sans-serif;word-break:keep-all}#hero>*{max-width:448px;margin-left:auto;margin-right:auto}#hero .t{font-weight:800;font-size:19px;margin-top:0;margin-bottom:0}#hero img{display:block;width:100%;max-width:280px;margin-top:10px;margin-bottom:14px;background:#fff;border-radius:24px;padding:12px;box-sizing:border-box}#hero .n{font-size:26px;line-height:1.25;font-weight:900;margin-top:0;margin-bottom:0}#hero .o{font-size:19px;margin-top:4px;margin-bottom:0;color:#ffd0d0}#hero .p{font-size:52px;line-height:1.05;font-weight:900;color:#ffe135;margin-top:0;margin-bottom:14px}#hero a{display:flex;align-items:center;justify-content:center;min-height:84px;border-radius:20px;background:#ffe135;color:#1c1414;font-weight:900;font-size:27px;text-decoration:none;box-shadow:0 6px 0 #a80f15}#hero .l{font-size:13px;line-height:1.5;margin-top:18px;margin-bottom:0}#hero{display:flex;flex-direction:column}#hero>.hv{width:100%;padding:14px 0 26px;border-bottom:2px dashed rgba(255,255,255,.45);order:2}#hero>.hv.hf{order:1}#hero>.l{order:3}#hero .hv>img{margin-left:auto;margin-right:auto}#hero .o{margin-bottom:4px}</style>
 <section id="hero"><p class="t">영상에서 본 상품, 여기 있어요</p><div class="hv hf" id="h-pork"><img src="img/h1226_pork.jpg" alt="한돈 삼겹살 구이용 냉장 1kg 2팩"><p class="n">한돈 냉장 삼겹살 1kg × 2팩</p><p class="o"><s>75,060원</s> 44% 할인, 로켓프레시(와우회원)</p><p class="p">41,420원</p><a href="https://link.coupang.com/a/jLn6FLldue">쿠팡에서 바로 사기</a></div><div class="hv" id="h-mat"><img src="img/h1225.jpg" alt="한일의료기 x 보나드 탄소 전기매트 차콜 슈퍼싱글"><p class="n">한일 탄소 전기매트 (슈퍼싱글)</p><p class="o">무료배송</p><p class="p">65,900원</p><a href="https://link.coupang.com/a/jK3jlIUyNE">쿠팡에서 바로 사기</a></div><p class="l">쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 12월 26일 가격이며 쿠팡에서 바뀔 수 있어요.</p></section>
@@ -89,12 +91,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Noto Sans KR'
 .ad{max-width:1040px;margin:0 auto 4px;padding:0 14px;font-size:13px;color:var(--ink);opacity:.85;text-align:center}
 </style>
 <header class="hd">
-  <h1>오늘의 쿠팡 특가</h1>
-  <div class="pill">와 대박 오늘 이거 꼭 사야돼!</div>
-  <div class="when" id="when"></div>
-  <div class="howto">틱톡·인스타 전단지에서 본 번호를 찾아 누르세요 👇</div>
+  <h1>몽구몰 쿠팡 추천</h1>
 </header>
-<p class="ad">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
 <!-- KAKAO: 카톡 특가방 버튼 (지우지 마세요) -->
 <a class="kakao" href="https://open.kakao.com/o/gksvYs2i" target="_blank" rel="noopener">💬 매일 아침 특가, 카톡으로 받기<small>몽구몰 쿠팡 특가방 들어가기 (무료 · 실명 안 보여요)</small></a>
 <style>.kakao{display:block;max-width:1016px;margin:12px auto 4px;padding:14px 12px;border-radius:14px;background:#FEE500;color:#191919;text-align:center;text-decoration:none;font:400 21px/1.3 'Black Han Sans',sans-serif;box-shadow:0 4px 0 #c9b400}.kakao small{display:block;font:700 13px/1.5 'Noto Sans KR',sans-serif;opacity:.8;margin-top:4px}@media(max-width:1040px){.kakao{margin:12px 12px 4px}}</style>
@@ -142,69 +140,6 @@ a.nm{color:inherit;text-decoration:none}
   <b>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</b><br>
   가격은 쿠팡에서 언제든 바뀔 수 있어요. 구매 전 쿠팡 화면의 가격을 꼭 확인하세요.
 </footer>
-<script>
-{
-const DAY="12월 24일 특가 (가격은 쇼핑몰에서 바뀔 수 있어요)";
-const COLOR={"과일":"#e8261c","신선":"#c81e5a","식품":"#f08a00","생활":"#1f8a5b","가전":"#2563eb","선물":"#d62828","토스":"#3182f6","뷰티":"#c2185b","가구":"#8d5a2b","디지털":"#374151","레저":"#0f766e"};
-/* [코너, 이름, 할인율, 판매가, 원래 가격, 링크, 사진 주소(없으면 "")] */
-const P=[
-["식품", "하리보 스타믹스 젤리 24개", "55%", "23,060원", "52,320원", "https://link.coupang.com/a/jJdHguISzs", "", 1, 21192, true],
-["신선", "곰곰 대패 삼겹살 1kg", "50%", "9,900원", "19,900원", "https://link.coupang.com/a/jJdHtHDCPA", "", 2, 217447, true],
-["뷰티", "롬앤 쥬시 래스팅 틴트", "55%", "5,730원", "13,000원", "https://link.coupang.com/a/jJdHGhDhtc", "", 3, 48213, true],
-["가전", "SKY 15W 고속 무선충전기", "76%", "7,990원", "33,990원", "https://link.coupang.com/a/jJdHS1ulhY", "", 4, 11247, true],
-["식품", "풀무원 국물떡볶이 4개", "49%", "12,150원", "23,920원", "https://link.coupang.com/a/jJdH5D4qTQ", "", 5, 9649, true],
-["생활", "이지드롭 변기크리너 5개", "66%", "20,900원", "62,500원", "https://link.coupang.com/a/jJdIh0XqGQ", "", 6, 22596, true],
-["생활", "코멧 논슬립 옷걸이 30개", "62%", "7,890원", "21,000원", "https://link.coupang.com/a/jJdIuLzrBQ", "", 7, 76820, true],
-["생활", "바겐슈타이거 실리콘 조리도구", "57%", "11,780원", "28,000원", "https://link.coupang.com/a/jJdIHpZLYy", "", 8, 5607, true],
-["가전", "맥세이프 차량 무선충전 거치대", "75%", "14,800원", "59,900원", "https://link.coupang.com/a/jJdITPFgK4", "", 9, 7744, true],
-["생활", "기모 방한화 남녀공용", "69%", "14,900원", "49,000원", "https://link.coupang.com/a/jJdI6sacHA", "", 10, 1423, true],
-["신선", "곰곰 국내산 고등어 16개", "50%", "19,860원", "39,800원", "https://link.coupang.com/a/jJdJjj9M0i", "", 11, 2567, true],
-["생활", "코멧 고양이 쇼파 스크래쳐", "45%", "8,730원", "16,000원", "https://link.coupang.com/a/jJdJv7nGo0", "", 12, 27544, true],
-["생활", "소켓렌치 46종 공구세트", "50%", "8,890원", "18,000원", "https://link.coupang.com/a/jJdJJfKQz6", "", 13, 1100, true],
-["생활", "포스트잇 플래그 4개", "47%", "7,760원", "14,800원", "https://link.coupang.com/a/jJdJVU2hwa", "", 14, 5194, true],
-["생활", "오로라 와인잔 2개", "61%", "13,360원", "34,900원", "https://link.coupang.com/a/jJdKb7pGTc", "", 15, 1572, true],
-["가전", "리모컨 LED 장스탠드", "70%", "13,900원", "46,340원", "https://link.coupang.com/a/jJdKp0k4oS", "", 16, 977, true],
-["생활", "코멧 충전식 캠핑 랜턴", "58%", "8,290원", "20,000원", "https://link.coupang.com/a/jJdKDwyxvo", "", 17, 2674, true],
-["생활", "초경량 등산스틱 2개", "81%", "36,800원", "200,000원", "https://link.coupang.com/a/jJdKRiZbPg", "", 18, 5018, true],
-["생활", "양털 후리스 집업", "67%", "19,800원", "60,000원", "https://link.coupang.com/a/jJdK45UWNU", "", 19, 1585, true],
-["생활", "해피콜 넘침방지 냄비", "78%", "29,850원", "139,100원", "https://link.coupang.com/a/jJdLiK6YTI", "", 20, 2886, true],
-["식품", "포켓몬 핫초코", "33%", "7,800원", "11,800원", "https://link.coupang.com/a/jJdLwwzDmm", "", 21, 524, true],
-["신선", "한우 1등급 불고기용", "34%", "13,460원", "20,640원", "https://link.coupang.com/a/jJdLKdnpWC", "", 22, 28104, true],
-["생활", "손톱깎이 8종 세트", "69%", "5,990원", "19,900원", "https://link.coupang.com/a/jJdLXTwQBo", "", 23, 2265, true],
-["가전", "캠핑 무선 실링팬", "64%", "29,400원", "82,500원", "https://link.coupang.com/a/jJdMbQZOb6", "", 24, 905, true],
-["선물", "콩순이 아기하마 양치놀이", "41%", "28,360원", "48,600원", "https://link.coupang.com/a/jJdMpty3kO", "", 37, 2107, true],
-["선물", "또봇 W 변신로봇", "50%", "28,500원", "57,000원", "https://link.coupang.com/a/jJdMDiND9E", "", 38, 418, true],
-["선물", "줄라이카 미니바이크 붕붕카", "47%", "35,900원", "69,000원", "https://link.coupang.com/a/jJdMQYnSyi", "", 39, 1103, true],
-["선물", "라미미 부메랑볼", "46%", "11,420원", "21,370원", "https://link.coupang.com/a/jJdM4AJVls", "", 40, 1669, true],
-["선물", "4모터 드론 전투기", "57%", "42,900원", "99,900원", "https://link.coupang.com/a/jJdNioHauq", "", 41, 768, true],
-["선물", "달님이 올인원 캠핑텐트", "46%", "26,530원", "50,000원", "https://link.coupang.com/a/jJdNv9w8nQ", "", 42, 460, true],
-["선물", "코코 인형 유모차", "25%", "29,800원", "40,000원", "https://link.coupang.com/a/jJdNJ4iKEm", "", 43, 1271, true],
-["선물", "박사퍼티 슬라임 (KC인증)", "70%", "9,120원", "31,000원", "https://link.coupang.com/a/jJdNXySqsK", "", 44, 3750, true],
-["선물", "소파 거치형 아기 미끄럼틀", "20%", "79,800원", "100,000원", "https://link.coupang.com/a/jJdObgXfxI", "", 45, 457, true],
-["선물", "콩순이 노래하는 핸드백", "54%", "22,900원", "50,000원", "https://link.coupang.com/a/jJdOpeZpoy", "", 46, 320, true],
-["뷰티", "AHC 골든 콜라겐 토탈케어 세트", "72%", "32,570원", "119,600원", "https://link.coupang.com/a/jJdOCIefdY", "", 61, 20820, true],
-["가전", "SKY 진공 피지 흡입기", "70%", "9,990원", "33,990원", "https://link.coupang.com/a/jJdOQuUrSe", "", 62, 1474, true],
-["가전", "비타그램 갈바닉 마사지기", "75%", "12,120원", "49,000원", "https://link.coupang.com/a/jJdO4fH3MO", "", 63, 348, true],
-["뷰티", "블루오차드 MTS 더마롤러", "63%", "10,900원", "29,900원", "https://link.coupang.com/a/jJdPildDjg", "", 64, 1372, true],
-["가전", "쿠킨 통주물 와이드 전기그릴", "59%", "29,100원", "72,000원", "https://link.coupang.com/a/jJdPw7oWTA", "", 65, 3316, true]
-];
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const fmtR=r=>r>=10000?(Math.round(r/1000)/10)+'만':Number(r).toLocaleString();
-const card=([k,n,d,p,o,u,img,no,r,rk])=>{const T=k==="토스";return `<article class="c" id="p${no}"><a class="ph" href="${esc(u)}" target="_blank" rel="nofollow sponsored noopener" aria-label="${esc(n)}"><img src="img/p${String(no).padStart(2,'0')}.jpg" alt="${esc(n)}" loading="lazy">${d?`<span class="off">${esc(d)}</span>`:''}<span class="no">${no}</span></a><a class="nm" href="${esc(u)}" target="_blank" rel="nofollow sponsored noopener">${esc(n)}</a>${(r||rk)?`<div class="tr">${r?`<span class="rs">★ 리뷰 ${fmtR(r)}</span>`:''}${rk?`<span class="rk">🚀 로켓배송</span>`:''}</div>`:''}${T?`<div class="tg">${esc(o)}</div><div class="rt">${esc(p)}</div><div class="tp">가격은 토스 앱에서 확인</div>`:`<div class="pr">${o?`<s>${esc(o)}</s>`:''}<b>${esc(p)}</b></div>`}<a class="buy${T?' toss':''}" href="${esc(u)}" target="_blank" rel="nofollow sponsored noopener">${T?`${no}번 토스에서 보기`:`${no}번 구매하기`}</a></article>`};
-P.forEach((x,i)=>{if(x.length<8)x.push(i+1)});
-document.getElementById('when').textContent=DAY;
-const BUNDLES=[["아침 8시 영상 속 쿠팡 특가 1~12번", 1, 12, "✅ 쿠폰 없이 누구나 받는 가격이에요."], ["쿠팡 특가 더보기 13~24번", 13, 24, "✅ 쿠폰 없이 누구나 받는 가격이에요."], ["🎄 크리스마스 아이 선물 37~48번", 37, 48, "✅ 쿠폰 없이 누구나 받는 가격이에요."], ["가전·뷰티 특가 61~65번", 61, 65, "✅ 쿠폰 없이 누구나 받는 가격이에요."]];
-const CORNERS=[["과일·신선",["과일","신선"]],["식품",["식품"]],["생활",["생활"]],["가전",["가전"]],["뷰티",["뷰티"]],["가구",["가구"]],["디지털",["디지털"]],["레저·운동",["레저"]],["🎄 선물",["선물"]]];
-const HR=BUNDLES.map(b=>{const m=String(b[0]).match(/(아침|오전|오후|저녁|밤)\s*(\d+)시/);if(!m)return 0;let h=+m[2];if(/오후|저녁|밤/.test(m[1])&&h<12)h+=12;return h});const kh=new Date(Date.now()+9*3600e3).getUTCHours();let cur=Math.max(...HR.filter(h=>h<=kh));if(!isFinite(cur))cur=Math.max(...HR);const LB={};BUNDLES.forEach((b,i)=>{const m=String(b[0]).match(/(아침|오전|오후|저녁|밤)\s*\d+시/);if(m)LB[HR[i]]=m[0]});const ORD=BUNDLES.map((b,i)=>[b,HR[i]]).sort((a,b)=>(b[1]===cur)-(a[1]===cur));
-const HIDE=[];/* 8시 영상에서 ???원으로 가린 번호 */
-const RV=HIDE.map(n=>P.find(x=>x[7]===n)).filter(Boolean);
-const rvHTML=RV.length?`<div class="rvh"><div class="t">🔓 숨은 가격 공개!</div><div class="s">영상 속 ???원 ${RV.length}개, 가격 여기 있어요!</div></div><section class="sec"><div class="g">${RV.map(x=>card(x).replace('class="c"','class="c rv"')).join('')}</div></section>`:'';
-document.getElementById('g').innerHTML=rvHTML+BUNDLES.map(([t,f,e,note],j)=>{const B=P.filter(x=>x[7]>=f&&x[7]<=e&&!HIDE.includes(x[7]));if(!B.length)return '';return (j===1?`<div class="more">▼ 오늘의 다른 특가도 구경하세요</div>`:'')+`<div class="bd"><h2 class="bt">${t}</h2><p class="bn">${note}</p></div>`+CORNERS.map(([lab,ks])=>{const L=B.filter(x=>ks.includes(x[0]));return L.length?`<section class="sec"><h2>${lab} 코너</h2><div class="g">${L.map(card).join('')}</div></section>`:''}).join('')}).join('');
-/* 지난 영상 상품: [날짜, 사진폴더, [P와 같은 줄 12개]] — 최근 2일, 접어 둠 */
-const PAST=[["12/23", "img/d1223_", [["식품", "코카콜라 제로 245ml 30캔", "58%", "10,480원", "25,000원", "https://link.coupang.com/a/jHyKOJL6PI", "", 1, 19618, true], ["뷰티", "니베아 크림 169ml 2개", "66%", "12,990원", "38,450원", "https://link.coupang.com/a/jHyK1vrmBF", "", 2, 18081, true], ["가전", "필립스 노이즈캔슬링 무선이어폰", "81%", "18,800원", "99,000원", "https://link.coupang.com/a/jHyLdXnEqG", "", 3, 17497, true], ["생활", "코멧 와이드 캠핑의자 2개", "66%", "27,990원", "84,000원", "https://link.coupang.com/a/jHyLp2TjNs", "", 4, 13591, true], ["과일", "상주곶감 실속형 1kg", "55%", "17,330원", "38,900원", "https://link.coupang.com/a/jHyLCoG1VQ", "", 5, 13165, true], ["식품", "고메 크리스피너겟 450g 2개", "54%", "9,900원", "21,960원", "https://link.coupang.com/a/jHyLOGVQs0", "", 6, 9189, true], ["생활", "스위스톤 대용량 노트북 백팩", "69%", "29,800원", "98,000원", "https://link.coupang.com/a/jHyL0L6qoC", "", 7, 2451, true], ["생활", "규조토 발매트 1+1", "73%", "11,900원", "45,000원", "https://link.coupang.com/a/jHyMcUZewu", "", 8, 6073, true], ["가전", "스탠맨 충전식 전동드라이버", "45%", "18,420원", "33,900원", "https://link.coupang.com/a/jHyMpx1VdI", "", 9, 10330, true], ["생활", "2027 만년 다이어리", "73%", "9,800원", "37,250원", "https://link.coupang.com/a/jHyMBK367M", "", 10, 1038, true], ["생활", "초경량 강아지 패딩", "62%", "9,800원", "25,900원", "https://link.coupang.com/a/jHyMNU7mzA", "", 11, 1985, true], ["생활", "에탄올 워셔액 1.8L 4개", "60%", "9,280원", "23,600원", "https://link.coupang.com/a/jHyM0s7PiK", "", 12, 3707, true]]], ["12/22", "img/d1222_", [["생활", "다우니 탈취파워 유연제 2L 2개", "53%", "15,900원", "34,200원", "https://link.coupang.com/a/jFTSRuI7WK", "", 1, 81053, true], ["생활", "깨끗한나라 3겹 화장지 30롤 2개", "51%", "25,990원", "53,800원", "https://link.coupang.com/a/jFTS39gmFo", "", 2, 18760, true], ["생활", "테크 실내건조 액체세제 2L 4개", "59%", "20,690원", "51,600원", "https://link.coupang.com/a/jFTTgVOsDc", "", 3, 43659, true], ["식품", "매일두유 99.9 플레인 24개", "53%", "14,500원", "31,200원", "https://link.coupang.com/a/jFTTtoNZi8", "", 4, 253692, true], ["생활", "잘풀리는집 미용티슈 24개", "52%", "22,500원", "47,200원", "https://link.coupang.com/a/jFTTGNRGFM", "", 5, 208175, true], ["생활", "에너자이저 AA 건전지 16개", "60%", "9,160원", "22,900원", "https://link.coupang.com/a/jFTTTM7DS9", "", 6, 35948, true], ["뷰티", "버츠비 립밤 3개", "75%", "9,710원", "39,000원", "https://link.coupang.com/a/jFTT6dfqzQ", "", 7, 18604, true], ["생활", "탐사 고양이 두부모래 6개", "56%", "25,990원", "60,000원", "https://link.coupang.com/a/jFTUiFbIoS", "", 8, 148905, true], ["식품", "포스트 크랜베리 그래놀라 2개", "44%", "9,840원", "17,800원", "https://link.coupang.com/a/jFTUvCA7Ge", "", 9, 142311, true], ["가전", "홈플래닛 초음파 가습기 4L", "52%", "23,690원", "49,500원", "https://link.coupang.com/a/jFTUH29sEC", "", 10, 52301, true], ["식품", "신라면 더 레드 32개", "42%", "26,680원", "46,800원", "https://link.coupang.com/a/jFTUUuwe2n", "", 11, 31611, true], ["생활", "코멧 NBR 요가매트 20mm", "55%", "13,640원", "30,500원", "https://link.coupang.com/a/jFTU7ji5e0", "", 12, 18793, true]]], ["12/21", "img/d1221_", [["식품", "스팸 클래식 200g 6개", "50%", "16,480원", "32,960원", "https://link.coupang.com/a/jEeX7x9rEq", "", 1, 31187, true], ["생활", "퍼실 라벤더젤 세제 2L 2개", "65%", "15,770원", "45,800원", "https://link.coupang.com/a/jEeYkvx52W", "", 2, 160657, true], ["생활", "락앤락 하드앤라이트 프라이팬 28cm", "68%", "23,220원", "73,000원", "https://link.coupang.com/a/jEeYwYQz12", "", 3, 44254, true], ["생활", "2080 탄력모 칫솔 30개", "63%", "10,920원", "29,700원", "https://link.coupang.com/a/jEeYJqDUHs", "", 4, 60739, true], ["뷰티", "카밀 핸드크림 100ml 5개", "63%", "13,200원", "36,000원", "https://link.coupang.com/a/jEeYVPNHwW", "", 5, 54352, true], ["식품", "제주삼다수 1L 27개", "49%", "21,120원", "41,700원", "https://link.coupang.com/a/jEeY8c8BMG", "", 6, 1982331, true], ["식품", "동원참치 라이트 85g 16개", "47%", "23,500원", "44,800원", "https://link.coupang.com/a/jEeZlcqBNI", "", 7, 418212, true], ["생활", "피죤 섬유탈취제 430ml 3개", "60%", "10,680원", "26,700원", "https://link.coupang.com/a/jEeZxArZ6W", "", 8, 16068, true], ["식품", "비비고 소고기 미역국 4개", "49%", "13,100원", "25,920원", "https://link.coupang.com/a/jEeZJ3sSXY", "", 9, 65592, true], ["과일", "고산지 당도선별 사과 1.5kg", "54%", "10,990원", "23,900원", "https://link.coupang.com/a/jEeZWyN3aC", "", 10, 141927, true], ["생활", "코멧 고무장갑 5세트", "65%", "7,200원", "21,000원", "https://link.coupang.com/a/jEeZ81vYIu", "", 11, 33267, true], ["생활", "락앤락 비스프리 밀폐용기 2개", "64%", "13,200원", "36,900원", "https://link.coupang.com/a/jEe0lsVRXU", "", 12, 12448, true]]], ["12/20", "img/d1220_", [["생활", "크리넥스 안심 키친타월 12롤", "77%", "11,950원", "54,000원", "https://link.coupang.com/a/jCz5gZATdY", "", 1, 108578, true], ["생활", "피죤 섬유유연제 2.5L 4개", "50%", "14,440원", "29,200원", "https://link.coupang.com/a/jCz5s676t2", "", 2, 332563, true], ["식품", "오뚜기 진라면 컵 매운맛 30개", "40%", "19,400원", "32,400원", "https://link.coupang.com/a/jCz5FjjuZV", "", 3, 160024, true], ["식품", "비비고 물만두 315g 2개", "50%", "7,980원", "15,960원", "https://link.coupang.com/a/jCz5RJ42jQ", "", 4, 66608, true], ["생활", "2080 퓨어치약 150g 6개", "54%", "8,230원", "18,000원", "https://link.coupang.com/a/jCz54QKBIz", "", 5, 119276, true], ["생활", "바세린 데일리 바디로션 1L", "54%", "7,480원", "16,500원", "https://link.coupang.com/a/jCz6gVgPIG", "", 6, 39758, true], ["생활", "팬틴 극손상케어 샴푸 750ml", "54%", "8,620원", "18,900원", "https://link.coupang.com/a/jCz6tOSQ8q", "", 7, 70241, true], ["과일", "제주 감귤 5kg", "82%", "10,800원", "60,900원", "https://link.coupang.com/a/jCz6FQ1GVg", "", 8, 88112, true], ["생활", "프릴 베이킹소다 주방세제 1L 2개", "56%", "9,550원", "21,800원", "https://link.coupang.com/a/jCz6RPIZau", "", 9, 188773, true], ["생활", "코멧 극세사 차렵이불", "58%", "19,990원", "47,800원", "https://link.coupang.com/a/jCz63NZ2jc", "", 10, 6473, true], ["가전", "손난로 겸용 보조배터리", "69%", "8,990원", "29,660원", "https://link.coupang.com/a/jCz7fIPQ5s", "", 11, 3722, true], ["과일", "설향딸기 700g", "43%", "19,800원", "34,900원", "https://link.coupang.com/a/jCz7rHF6ui", "", 12, 7561, true]]], ["12/18", "img/d1218_", [["생활", "깨끗한나라 3겹 화장지 30롤", "43%", "16,800원", "29,900원", "https://link.coupang.com/a/jzge421Ilw", "", 1], ["가전", "한일 탄소열선 전기요", "66%", "24,900원", "74,500원", "https://link.coupang.com/a/jzgfhh96Um", "", 2], ["식품", "오뚜기 짜슐랭 40개", "38%", "24,500원", "39,840원", "https://link.coupang.com/a/jzgft6yleC", "", 3], ["과일", "햇 나주배 5kg", "66%", "14,880원", "45,000원", "https://link.coupang.com/a/jzgfGd1zhI", "", 4], ["생활", "아이리스 리빙박스 66L", "58%", "19,900원", "48,000원", "https://link.coupang.com/a/jzgfSjXMWa", "", 5], ["생활", "케라시스 헤어 클리닉 세럼", "75%", "18,390원", "74,200원", "https://link.coupang.com/a/jzgf4saNC8", "", 6], ["생활", "템테이션 고양이 간식 메가팩", "77%", "12,160원", "53,700원", "https://link.coupang.com/a/jzgggo1Q7w", "", 7], ["생활", "다브 제습제 24개", "61%", "18,520원", "48,000원", "https://link.coupang.com/a/jzggss9tfg", "", 8], ["식품", "롯데햄 비엔나 2개", "47%", "5,180원", "9,960원", "https://link.coupang.com/a/jzggFbKV4K", "", 9], ["생활", "끌리온 문풍지 20m", "60%", "8,630원", "21,800원", "https://link.coupang.com/a/jzggSjMHDw", "", 10], ["생활", "더좋은컵 종이컵 300개", "46%", "5,320원", "9,900원", "https://link.coupang.com/a/jzgg4p4jUi", "", 11], ["생활", "체크트리 여성 발열내의 세트", "76%", "13,890원", "59,000원", "https://link.coupang.com/a/jzghgXtPGK", "", 12]]]];
-document.getElementById('g').insertAdjacentHTML('beforeend',PAST.map(([d,dir,L])=>`<details class="past"><summary>📅 ${esc(d)} 영상 상품 보기 ▼</summary><p class="bn">지난 영상에서 본 상품이에요. 가격은 쿠팡에서 바뀌었을 수 있어요.</p><div class="g">${L.map(x=>card(x).replace('src="img/p','src="'+dir+'p').replace('id="p','id="d'+String(d).replace(/\D/g,'')+'p')).join('')}</div></details>`).join(''));
-}
-</script>
 <!-- SHOP: 쿠팡 둘러보기 버튼 (24시간 안 아무 구매나 수수료) (지우지 마세요) -->
 <script>
 (function(){
